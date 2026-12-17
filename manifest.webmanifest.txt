@@ -1,0 +1,12 @@
+
+
+{
+  "name": "LBRC Attendance Manager",
+  "short_name": "LBRC Attend",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#050b16",
+  "theme_color": "#071225",
+  "description": "Attendance dashboard for a 66-student LBRC class."
+}
+
