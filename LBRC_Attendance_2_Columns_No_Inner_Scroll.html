@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10254a">
+<link rel="manifest" href="manifest.webmanifest">
+<title>LBRC Attendance | Class Dashboard</title>
+<style>
+
+:root{--navy:#071225;--blue:#38bdf8;--ink:#e6f1ff;--muted:#91a6c4;--line:#203653;--bg:#050b16;--green:#34d399;--red:#fb7185;--white:#0d1a2d;--shadow:0 10px 35px rgba(0,0,0,.28)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#15365c 0%,#071225 48%,#050b16 100%);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+header{background:linear-gradient(115deg,#071225,#102c50 65%,#123e65);color:white;padding:25px 18px 27px;border-bottom:1px solid #2b6a9a;box-shadow:0 8px 35px #0006}
+.head{max-width:1120px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:13px}.logo{width:48px;height:48px;border-radius:14px;background:#38bdf822;border:1px solid #38bdf899;display:grid;place-items:center;font-weight:850;font-size:17px;letter-spacing:-1px;box-shadow:0 0 22px #0ea5e944}
+h1{font-size:22px;line-height:1.2;margin:0;font-weight:780} .sub{margin:6px 0 0;color:#b8d8f5;font-size:13px}.today{color:#c5ddf5;text-align:right;font-size:13px}
+main{max-width:1120px;margin:22px auto;padding:0 16px 42px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:0 0 12px}h2{font-size:16px;margin:0;font-weight:750;color:#eaf5ff}.muted,.hint{color:var(--muted);font-size:12px}
+.card,.stat{background:linear-gradient(145deg,#10213a,#0b1729);border:1px solid #203b5c;border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:var(--shadow)}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}.stat{padding:16px;min-width:0;margin:0}.stat-top{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:12px;font-weight:650}.stat b{display:block;font-size:27px;line-height:1.25;margin-top:9px;letter-spacing:-.6px;color:#f2f8ff}.dot{width:9px;height:9px;border-radius:50%;background:var(--blue);box-shadow:0 0 12px currentColor}.dot.green{background:#34d399}.dot.red{background:#fb7185}.dot.purple{background:#a78bfa}
+.fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}label.field{font-size:12px;font-weight:700;color:#b8cbe3;display:block}input,select{font:inherit;color:var(--ink)}.field input,.field select,.search{display:block;width:100%;margin-top:6px;padding:11px 12px;border:1px solid #294564;border-radius:10px;background:#09172a;outline:none;min-height:43px;color:#e6f1ff}.field input:focus,.field select:focus,.search:focus{border-color:#38bdf8;box-shadow:0 0 0 3px #38bdf822,0 0 18px #0ea5e922}.field select option{background:#0d1a2d;color:#e6f1ff}
+.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}button{border:1px solid #38bdf866;border-radius:10px;padding:10px 14px;background:linear-gradient(135deg,#0284c7,#2563eb);color:#fff;font-weight:700;font-size:13px;cursor:pointer;transition:.15s;box-shadow:0 0 14px #0284c733}button:hover{filter:brightness(1.12);transform:translateY(-1px);box-shadow:0 0 20px #0ea5e955}button:focus-visible{outline:3px solid #7dd3fc;outline-offset:2px}button.secondary{background:#142943;color:#cfe8ff;border-color:#294564;box-shadow:none}button.success{background:#103a35;color:#6ee7b7;border-color:#1b806b;box-shadow:0 0 12px #10b98122}button.danger{background:#3b1b2a;color:#fda4af;border-color:#7f3348;box-shadow:none}button.small{padding:7px 10px;font-size:12px}
+.progress{height:8px;background:#1c3049;border-radius:20px;overflow:hidden;margin-top:12px}.progress span{display:block;height:100%;background:linear-gradient(90deg,#0284c7,#67e8f9);border-radius:20px;width:0;box-shadow:0 0 12px #38bdf8}
+.student-tools{display:flex;gap:9px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:14px 0}.search{max-width:320px;margin:0}.students{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(58px,auto);gap:9px}.student{border:1px solid #243e5d;border-radius:12px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;background:#0b192c;min-width:0;transition:.15s}.student:hover{border-color:#38bdf8;box-shadow:0 0 16px #0ea5e922}.student-name{font-weight:700;font-size:13px;color:#e6f4ff}.student small{display:block;color:var(--muted);font-size:11px;margin-top:2px}.status-btn{min-width:78px;padding:7px 9px;font-size:11px;background:#3b1b2a;color:#fda4af;flex-shrink:0;border-color:#7f3348;box-shadow:none}.status-btn.present{background:#103a35;color:#6ee7b7;border-color:#1b806b}
+.table-wrap{overflow:auto;border:1px solid #243e5d;border-radius:12px}table{border-collapse:collapse;width:100%;min-width:700px;font-size:12px}th,td{padding:10px 9px;text-align:center;border-bottom:1px solid #203653;border-right:1px solid #203653}th{background:#142943;color:#c5ddf5;font-weight:750}tr:last-child td{border-bottom:0}td.slot{cursor:pointer;font-weight:650;color:#7dd3fc}td.slot:hover{background:#153454}td:first-child,th:first-child{font-weight:750}
+.records{display:grid;gap:9px}.record{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px;border:1px solid #243e5d;border-radius:12px;background:#0b192c}.record strong{font-size:13px;color:#e6f4ff}.record small{display:block;color:var(--muted);margin-top:3px}.record-actions{display:flex;gap:6px;flex-shrink:0}.empty{padding:22px;text-align:center;color:var(--muted);font-size:13px}details summary{cursor:pointer;font-weight:700;font-size:13px;color:#d8ecff}.subject-help{font-size:12px;color:var(--muted);line-height:1.8;margin:10px 0 0}.notice{padding:11px 13px;background:#102945;color:#a9d9ff;border:1px solid #24547a;border-radius:10px;font-size:12px;margin-top:12px}footer{text-align:center;color:#7186a3;font-size:11px;padding:8px}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.students{grid-template-columns:repeat(2,minmax(0,1fr))}.today{display:none}}@media(max-width:440px){header{padding:20px 14px}.logo{width:42px;height:42px}h1{font-size:19px}.sub{font-size:11px}main{padding:0 11px 30px;margin-top:14px}.card{padding:14px;border-radius:14px}.fields{gap:9px}.student{padding:9px}.student-name{font-size:11px}.status-btn{min-width:68px;padding:7px 6px}.stat{padding:13px}.stat b{font-size:24px}}
+</style>
+</head>
+<body>
+<header><div class="head"><div class="brand"><div class="logo">LBRC</div><div><h1>Attendance Manager</h1><p class="sub">Lakireddy Bali Reddy College of Engineering · AI &amp; Data Science</p></div></div><div class="today" id="headerDate"></div></div></header>
+<main>
+  <div class="section-head"><div><h2>Class overview</h2><div class="muted">Quick summary for the selected attendance session</div></div></div>
+  <section class="stats" aria-label="Attendance summary">
+    <div class="stat"><div class="stat-top">Present <span class="dot green"></span></div><b id="p">0</b><div class="muted">Students marked present</div></div>
+    <div class="stat"><div class="stat-top">Absent <span class="dot red"></span></div><b id="a">66</b><div class="muted">Students not present</div></div>
+    <div class="stat"><div class="stat-top">Attendance rate <span class="dot"></span></div><b id="pct">0%</b><div class="progress"><span id="bar"></span></div></div>
+    <div class="stat"><div class="stat-top">Total students <span class="dot purple"></span></div><b>66</b><div class="muted">Class strength · 66 students</div></div>
+  </section>
+
+  <section class="card">
+    <div class="section-head"><div><h2>1. Choose class session</h2><div class="muted">Select the date, subject and period before marking attendance.</div></div></div>
+    <div class="fields">
+      <label class="field">Date<input id="date" type="date"></label>
+      <label class="field">Day<select id="day"></select></label>
+      <label class="field">Subject<select id="subject"></select></label>
+      <label class="field">Period / block<select id="period"></select></label>
+    </div>
+    <div class="notice" id="chosen">Choose a session to begin. Student IDs: 26761A5467–26761A54D2.</div>
+  </section>
+
+  <section class="card">
+    <div class="section-head"><div><h2>2. Mark student attendance</h2><div class="muted">Tap a roll number status to switch between Present and Absent.</div></div></div>
+    <div class="actions" style="margin-top:0">
+      <button class="success" id="yes">Mark all present</button>
+      <button class="secondary" id="no">Mark all absent</button>
+      <button class="secondary" id="clear">Clear marks</button>
+    </div>
+    <div class="student-tools"><input class="search" id="search" type="search" placeholder="Search roll number (e.g. 26761A5467)" aria-label="Search students"><span class="muted" id="shown">Showing 66 students</span></div>
+    <div class="students" id="students"></div>
+    <div class="actions"><button id="save">Save attendance</button><span id="status" class="hint" role="status">Changes are not saved yet.</span></div>
+  </section>
+
+  <section class="card">
+    <div class="section-head"><div><h2>Weekly timetable</h2><div class="muted">Select a subject in the timetable to load that session.</div></div></div>
+    <div class="table-wrap"><table id="tt"><thead><tr><th>Day</th><th>1 · 9–10</th><th>2 · 10–11</th><th>3 · 11–12</th><th>4 · 1–2</th><th>5 · 2–3</th><th>6 · 3–4</th><th>7 · 4–4:50</th></tr></thead><tbody></tbody></table></div>
+    <p class="hint">Lab sessions are combined blocks. Lunch break is 12:00–1:00 PM.</p>
+  </section>
+
+  <section class="card">
+    <div class="section-head"><div><h2>3. Saved attendance records</h2><div class="muted">Open a previous session or export your records.</div></div></div>
+    <div class="actions" style="margin-top:0;margin-bottom:12px">
+      <button class="secondary" id="csv">Download Excel CSV</button>
+      <button class="secondary" id="backup">Export backup</button>
+      <button class="secondary" id="importBtn">Restore backup</button>
+      <input id="file" type="file" accept="application/json,.json" hidden>
+    </div>
+    <div class="records" id="records"><div class="empty">No attendance saved yet.</div></div>
+    <div class="notice">Your attendance is saved in this browser on this device. Export a backup regularly. It does not automatically sync to other phones or computers.</div>
+  </section>
+
+  <section class="card"><details><summary>Subject abbreviations</summary><p class="subject-help">ACET: Applied Chemistry in Emerging Technologies · LAC: Linear Algebra &amp; Calculus · CP: Computational Thinking &amp; Problem Solving using C · DLD: Digital Logic Design · DTI: Design Thinking &amp; Innovation · BEEE: Basic Electrical and Electronics Engineering · ITWS: IT &amp; Electronics Workshop · SYN: Sports and Yoga / NSS / NCC · SL/LIB: Self-Learning / Library · COUN/AA: Counselling / Association.</p></details></section>
+  <footer>LBRC Attendance Manager · 66 Student Class Dashboard</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const days=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const tt={
+Monday:[['ITWS LAB','1–3',[1,2,3]],['ACET','4',[4]],['CP','5',[5]],['LAC','6',[6]],['YOGA / SPORTS','7',[7]]],
+Tuesday:[['LAC','1',[1]],['CP','2',[2]],['ACET','3',[3]],['BEEE','4',[4]],['LAC','5',[5]],['SL/LIB','6',[6]],['YOGA / SPORTS','7',[7]]],
+Wednesday:[['CP LAB','1–3',[1,2,3]],['LAC','4',[4]],['CP','5',[5]],['DLD','6',[6]],['YOGA / SPORTS','7',[7]]],
+Thursday:[['ACET','1',[1]],['BEEE','2',[2]],['CP','3',[3]],['DLD','4',[4]],['SYN','5',[5]],['SYN','6',[6]],['YOGA / SPORTS','7',[7]]],
+Friday:[['LAC','1',[1]],['DLD','2',[2]],['ACET','3',[3]],['DTI LAB','4–6',[4,5,6]],['YOGA / SPORTS','7',[7]]],
+Saturday:[['ACET LAB','1–3',[1,2,3]],['DTI','4',[4]],['BEEE','5',[5]],['COUN/AA','6',[6]],['YOGA / SPORTS','7',[7]]]};
+const subjects=['ACET','LAC','CP','DLD','DTI','BEEE','ITWS LAB','CP LAB','ACET LAB','DTI LAB','SYN','SL/LIB','COUN/AA','YOGA / SPORTS'];
+const key='lbrc_attendance_project_v2';
+// First 66 IDs from the requested hexadecimal-style sequence.
+const rollNumbers=["26761A5467", "26761A5468", "26761A5469", "26761A5470", "26761A5471", "26761A5472", "26761A5473", "26761A5474", "26761A5475", "26761A5476", "26761A5477", "26761A5478", "26761A5479", "26761A5480", "26761A5481", "26761A5482", "26761A5483", "26761A5484", "26761A5485", "26761A5486", "26761A5487", "26761A5488", "26761A5489", "26761A5490", "26761A5491", "26761A5492", "26761A5493", "26761A5494", "26761A5495", "26761A5496", "26761A5497", "26761A5498", "26761A5499", "26761A54A0", "26761A54A1", "26761A54A2", "26761A54A3", "26761A54A4", "26761A54A5", "26761A54A6", "26761A54A7", "26761A54A8", "26761A54A9", "26761A54B0", "26761A54B1", "26761A54B2", "26761A54B3", "26761A54B4", "26761A54B5", "26761A54B6", "26761A54B7", "26761A54B8", "26761A54B9", "26761A54C0", "26761A54C1", "26761A54C2", "26761A54C3", "26761A54C4", "26761A54C5", "26761A54C6", "26761A54C7", "26761A54C8", "26761A54C9", "26761A54D0", "26761A54D1", "26761A54D2"];
+let data={},marks=Array(66).fill(false),dirty=false;
+try{data=JSON.parse(localStorage.getItem(key)||localStorage.getItem('lbrc_attendance_project_v1')||'{}');if(!data||typeof data!=='object'||Array.isArray(data))data={}}catch{data={}}
+function localISODate(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function fill(id,arr){arr.forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;$(id).append(o)})}
+fill('day',days);fill('subject',subjects);fill('period',['1','2','3','4','5','6','7','1–3','4–6']);
+function sessionKey(){return [$('date').value,$('day').value,$('subject').value,$('period').value].join('|')}
+function setDirty(){dirty=true;$('status').textContent='Unsaved changes — select Save attendance when finished.'}
+function stats(){const n=marks.filter(Boolean).length;$('p').textContent=n;$('a').textContent=66-n;$('pct').textContent=(n/66*100).toFixed(1)+'%';$('bar').style.width=(n/66*100)+'%'}
+function renderStudents(){
+ const host=$('students'),q=$('search').value.trim().toLowerCase();host.innerHTML='';let count=0;
+ marks.forEach((v,i)=>{const roll=rollNumbers[i];if(q&&!roll.toLowerCase().includes(q)&&!String(i+1).includes(q))return;count++;
+ const d=document.createElement('div');d.className='student';const info=document.createElement('div');const name=document.createElement('div');name.className='student-name';name.textContent=roll;const meta=document.createElement('small');meta.textContent='Student '+(i+1)+' · Roll number';info.append(name,meta);
+ const b=document.createElement('button');b.className='status-btn'+(v?' present':'');b.textContent=v?'Present':'Absent';b.setAttribute('aria-label','Roll '+roll+': '+(v?'Present':'Absent')+'. Tap to change');b.onclick=()=>{marks[i]=!marks[i];setDirty();renderStudents()};d.append(info,b);host.append(d)});
+ $('shown').textContent=`Showing ${count} of 66 students`;if(!count)host.innerHTML='<div class="empty">No matching roll number.</div>';stats()
+}
+function load(){const r=data[sessionKey()];marks=r&&Array.isArray(r.marks)&&r.marks.length===66?r.marks.slice():Array(66).fill(false);dirty=false;$('chosen').textContent=`Selected: ${$('day').value} · ${$('subject').value} · Period ${$('period').value} · ${$('date').value}`;$('status').textContent=r?'Saved attendance loaded.':'New session — attendance has not been saved.';renderStudents()}
+function renderTT(){const body=$('tt').querySelector('tbody');body.innerHTML='';days.slice(0,6).forEach(day=>{const tr=document.createElement('tr'),th=document.createElement('th');th.textContent=day.slice(0,3).toUpperCase();tr.append(th);for(let n=1;n<=7;n++){const td=document.createElement('td'),it=(tt[day]||[]).find(x=>x[2].includes(n));if(it){td.className='slot';td.textContent=it[0]+(it[2].length>1?' ('+it[1]+')':'');td.title='Select '+it[0];td.onclick=()=>{$('day').value=day;$('subject').value=it[0];$('period').value=it[1];load();window.scrollTo({top:0,behavior:'smooth'})}}else td.textContent='—';tr.append(td)}body.append(tr)})}
+function persist(){localStorage.setItem(key,JSON.stringify(data))}
+function list(){const host=$('records');host.innerHTML='';const entries=Object.entries(data).sort((x,y)=>(y[1].date||'').localeCompare(x[1].date||''));if(!entries.length){host.innerHTML='<div class="empty">No attendance saved yet. Your saved sessions will appear here.</div>';return}
+ entries.forEach(([id,r])=>{const d=document.createElement('div');d.className='record';const info=document.createElement('div'),title=document.createElement('strong');title.textContent=(r.subject||'Subject')+' · Period '+(r.period||'—');const meta=document.createElement('small');meta.textContent=`${r.date||''} · ${r.day||''} · Present ${(r.marks||[]).filter(Boolean).length}/66`;info.append(title,meta);const actions=document.createElement('div');actions.className='record-actions';const open=document.createElement('button');open.className='secondary small';open.textContent='Open';open.onclick=()=>{$('date').value=r.date;$('day').value=r.day;$('subject').value=r.subject;$('period').value=r.period;load();window.scrollTo({top:0,behavior:'smooth'})};const del=document.createElement('button');del.className='danger small';del.textContent='Delete';del.onclick=()=>{if(confirm('Delete this attendance record?')){delete data[id];persist();list()}};actions.append(open,del);d.append(info,actions);host.append(d)})
+}
+function download(name,content,type){const u=URL.createObjectURL(new Blob([content],{type})),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+$('date').value=localISODate();$('headerDate').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'});$('day').value=days[(new Date().getDay()+6)%7];
+$('date').onchange=()=>{if($('date').value){const d=new Date($('date').value+'T12:00:00');$('day').value=days[(d.getDay()+6)%7]}load()};
+['day','subject','period'].forEach(id=>$(id).onchange=load);
+$('yes').onclick=()=>{marks.fill(true);setDirty();renderStudents()};$('no').onclick=()=>{marks.fill(false);setDirty();renderStudents()};$('clear').onclick=()=>{marks.fill(false);setDirty();renderStudents()};$('search').oninput=renderStudents;
+$('save').onclick=()=>{if(!$('date').value)return alert('Please choose a date.');data[sessionKey()]={date:$('date').value,day:$('day').value,subject:$('subject').value,period:$('period').value,marks:marks.slice()};persist();dirty=false;$('status').textContent='✓ Attendance saved successfully on this device.';list()};
+$('csv').onclick=()=>{const rows=[['Date','Day','Subject','Period','Roll No','Status']];Object.values(data).forEach(r=>(r.marks||[]).forEach((v,i)=>rows.push([r.date,r.day,r.subject,r.period,rollNumbers[i],v?'Present':'Absent'])));if(rows.length===1)return alert('There are no saved records to export.');const csv=rows.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');download('LBRC-attendance.csv','\ufeff'+csv,'text/csv;charset=utf-8;')};
+$('backup').onclick=()=>{if(!Object.keys(data).length)return alert('There are no saved records to back up.');download('LBRC-attendance-backup.json',JSON.stringify(data,null,2),'application/json')};
+$('importBtn').onclick=()=>$('file').click();$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const incoming=JSON.parse(await f.text());if(!incoming||typeof incoming!=='object'||Array.isArray(incoming))throw Error();const valid=Object.values(incoming).every(r=>r&&typeof r==='object'&&Array.isArray(r.marks)&&r.marks.length===66);if(!valid)throw Error();data={...data,...incoming};persist();list();alert('Backup restored successfully.')}catch{alert('This backup file is not valid for LBRC Attendance.')}e.target.value=''};
+renderTT();load();list();
+if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body>
+</html>
